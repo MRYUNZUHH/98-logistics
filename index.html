@@ -14,25 +14,56 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    /* Day (white + green) between Nairobi sunrise and sunset, night (black + red) otherwise */
+    window.sun98 = function (d) {
+      var rad = Math.PI / 180, lat = -1.2864, lng = 36.8172;
+      var jd = d.getTime() / 864e5 + 2440587.5, n = Math.round(jd - 2451545 + lng / 360);
+      var js = n - lng / 360, M = (357.5291 + 0.98560028 * js) % 360;
+      var C = 1.9148 * Math.sin(M * rad) + 0.02 * Math.sin(2 * M * rad) + 0.0003 * Math.sin(3 * M * rad);
+      var L = (M + C + 180 + 102.9372) % 360;
+      var jt = 2451545 + js + 0.0053 * Math.sin(M * rad) - 0.0069 * Math.sin(2 * L * rad);
+      var dec = Math.asin(Math.sin(L * rad) * Math.sin(23.4397 * rad));
+      var w = Math.acos((Math.sin(-0.833 * rad) - Math.sin(lat * rad) * Math.sin(dec)) / (Math.cos(lat * rad) * Math.cos(dec))) / rad;
+      var toDate = function (j) { return new Date((j - 2440587.5) * 864e5); };
+      return { rise: toDate(jt - w / 360), set: toDate(jt + w / 360) };
+    };
+    window.autoTheme98 = function () { var now = new Date(), s = sun98(now); return now >= s.rise && now < s.set ? "light" : "dark"; };
+    (function () { var o = null; try { o = sessionStorage.getItem("theme98"); } catch (e) {} document.documentElement.dataset.theme = o || autoTheme98(); })();
+  </script>
 </head>
 <body class="is-loading">
 
   <!-- reusable 98 bus icon -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <symbol id="bus" viewBox="0 0 128 52">
-      <rect x="10" y="2" width="96" height="3" rx="1.5" class="bus-led" />
-      <path d="M6 9 Q6 6 9 6 H104 Q110 6 114 12 L122 26 Q124 29 124 33 V40 Q124 43 121 43 H9 Q6 43 6 40 Z" class="bus-body" />
-      <path d="M104 10 H108 Q111 10 113 13 L119 25 H104 Z" class="bus-glass" />
-      <rect x="12" y="11" width="16" height="12" rx="2" class="bus-glass" />
-      <rect x="32" y="11" width="16" height="12" rx="2" class="bus-glass" />
-      <rect x="52" y="11" width="16" height="12" rx="2" class="bus-glass" />
-      <rect x="72" y="11" width="16" height="12" rx="2" class="bus-glass" />
-      <rect x="91" y="11" width="9" height="24" rx="1.5" class="bus-glass" />
-      <text x="48" y="37" class="bus-98">98</text>
-      <rect x="117" y="33" width="6" height="3" rx="1" class="bus-light" />
-      <circle cx="30" cy="44" r="7.5" class="bus-wheel" /><circle cx="30" cy="44" r="3" class="bus-hub" />
-      <circle cx="100" cy="44" r="7.5" class="bus-wheel" /><circle cx="100" cy="44" r="3" class="bus-hub" />
+    <symbol id="bus" viewBox="0 0 162 68">
+      <ellipse cx="80" cy="63.5" rx="70" ry="3" class="bus-glow" />
+      <path d="M6 13 L3 5 H20 L22 10 Z" class="bus-body" />
+      <rect x="22" y="5" width="88" height="3" rx="1.5" class="bus-led" />
+      <path d="M8 15 Q8 10 13 10 H128 Q134 10 138 15 L150 31 Q153 35 153 40 V51 Q153 55 149 55 H12 Q8 55 8 51 Z" class="bus-body" />
+      <path d="M110 4 H149 Q155 4 153 10 L151 14 H114 Z" class="bus-body" />
+      <g class="bus-fringe"><circle cx="118" cy="15.5" r="1" /><circle cx="123" cy="15.5" r="1" /><circle cx="128" cy="15.5" r="1" /><circle cx="133" cy="15.5" r="1" /><circle cx="138" cy="15.5" r="1" /><circle cx="143" cy="15.5" r="1" /><circle cx="148" cy="15.5" r="1" /></g>
+      <path d="M126 18 H135 Q137 18 138.5 20.5 L146.5 32 H126 Z" class="bus-win" />
+      <rect x="13" y="15" width="18" height="13" rx="2" class="bus-win" />
+      <rect x="34" y="15" width="18" height="13" rx="2" class="bus-win" />
+      <rect x="55" y="15" width="18" height="13" rx="2" class="bus-win" />
+      <rect x="76" y="15" width="18" height="13" rx="2" class="bus-win" />
+      <rect x="97" y="15" width="18" height="13" rx="2" class="bus-win" />
+      <rect x="118" y="18" width="5.5" height="28" rx="1.5" class="bus-win" />
+      <path d="M9 44 L20 46 L27 37 L33 45 L44 35 L50 44 L63 34 L69 43 L83 33 L89 42 L103 34 L109 43 L124 36 L129 44 L144 39 L152 41 V51 Q152 54 149 54 H12 Q9 54 9 51 Z" class="bus-stripe" />
+      <text x="15" y="44" class="bus-98">98</text>
+      <g class="bus-dots"><circle cx="48" cy="50" r="1.2" /><circle cx="56" cy="50" r="1.2" /><circle cx="64" cy="50" r="1.2" /><circle cx="72" cy="50" r="1.2" /><circle cx="80" cy="50" r="1.2" /><circle cx="88" cy="50" r="1.2" /><circle cx="96" cy="50" r="1.2" /><circle cx="104" cy="50" r="1.2" /></g>
+      <rect x="146" y="35" width="6.5" height="4" rx="1" class="bus-light" />
+      <rect x="143" y="45" width="12" height="7" rx="2.5" class="bus-chrome" />
+      <circle cx="34" cy="55" r="9.5" class="bus-tyre" /><circle cx="34" cy="55" r="6.2" class="bus-rim" /><circle cx="34" cy="55" r="4" class="bus-spokes" /><circle cx="34" cy="55" r="1.6" class="bus-tyre" />
+      <circle cx="124" cy="55" r="9.5" class="bus-tyre" /><circle cx="124" cy="55" r="6.2" class="bus-rim" /><circle cx="124" cy="55" r="4" class="bus-spokes" /><circle cx="124" cy="55" r="1.6" class="bus-tyre" />
     </symbol>
+    <symbol id="swap" viewBox="0 0 48 32">
+      <path d="M4 10 H40 M30 2 L40 10 L30 18" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M44 22 H8 M18 14 L8 22 L18 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+    </symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="currentColor"/></symbol>
   </svg>
 
   <!-- PRELOADER -->
@@ -59,6 +90,7 @@
       <a href="#xp">98XP</a>
       <a href="#crew">Crew</a>
     </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle day / night"><svg class="i-sun"><use href="#sun" /></svg><svg class="i-moon"><use href="#moon" /></svg></button>
     <a href="#book" class="btn btn-sm nav-cta">Book a ride</a>
     <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
   </header>
@@ -69,7 +101,7 @@
     <div class="hero-98" aria-hidden="true">98</div>
 
     <div class="hero-left">
-      <p class="eyebrow h-anim">98 Logistics <i></i> 98 SACCO <i></i> Nairobi CBD ⇄ Rongai</p>
+      <p class="eyebrow h-anim">98 Logistics <i></i> 98 SACCO <i></i> Nairobi CBD <svg class="swap"><use href="#swap" /></svg> Rongai</p>
       <h1 class="hero-title">
         <span class="mask"><span class="h-line">No risk.</span></span>
         <span class="mask"><span class="h-line outline">No story.</span></span>
@@ -119,7 +151,7 @@
       <div class="ticker-set">
         <span>98 to the world</span><svg><use href="#bus" /></svg>
         <span>Serving Greatness</span><svg><use href="#bus" /></svg>
-        <span>Nairobi ⇄ Rongai</span><svg><use href="#bus" /></svg>
+        <span>Nairobi <svg class="swap"><use href="#swap" /></svg> Rongai</span><svg><use href="#bus" /></svg>
         <span>Airport transfers</span><svg><use href="#bus" /></svg>
         <span>Private hire</span><svg><use href="#bus" /></svg>
         <span>We show up. We deliver. We repeat.</span><svg><use href="#bus" /></svg>
@@ -127,7 +159,7 @@
       <div class="ticker-set">
         <span>98 to the world</span><svg><use href="#bus" /></svg>
         <span>Serving Greatness</span><svg><use href="#bus" /></svg>
-        <span>Nairobi ⇄ Rongai</span><svg><use href="#bus" /></svg>
+        <span>Nairobi <svg class="swap"><use href="#swap" /></svg> Rongai</span><svg><use href="#bus" /></svg>
         <span>Airport transfers</span><svg><use href="#bus" /></svg>
         <span>Private hire</span><svg><use href="#bus" /></svg>
         <span>We show up. We deliver. We repeat.</span><svg><use href="#bus" /></svg>
@@ -139,7 +171,7 @@
   <section class="stats">
     <div class="stat"><b data-count="5">0</b><span>Nganyas in the 98 family</span></div>
     <div class="stat"><b data-count="55" data-suffix="K+">0</b><span>Raptor Fam following</span></div>
-    <div class="stat"><b>CBD⇄RGI</b><span>Daily route, Flight 100W</span></div>
+    <div class="stat"><b>CBD <svg class="swap"><use href="#swap" /></svg> RGI</b><span>Daily route, Flight 100W</span></div>
     <div class="stat"><b>98XP</b><span>Nganya Street Experience, KICC</span></div>
   </section>
 
@@ -253,7 +285,7 @@
   <section class="section route" id="route">
     <div class="section-head">
       <p class="kicker">04 — Daily route</p>
-      <h2>Nairobi <em>⇄</em> Rongai.</h2>
+      <h2>Nairobi <em><svg class="swap"><use href="#swap" /></svg></em> Rongai.</h2>
       <p class="muted">Catch Flight 100W on the 98 SACCO route every day. "Hapa kwa Flight 100W ni kazi tu."</p>
     </div>
     <div class="route-map">
@@ -439,7 +471,7 @@
     <div class="footer-grid">
       <div>
         <img src="images/crest.jpg" alt="98 Logistics crest" class="footer-crest" />
-        <p>98 Logistics × 98 SACCO<br />Nairobi CBD ⇄ Rongai, Kenya</p>
+        <p>98 Logistics × 98 SACCO<br />Nairobi CBD <svg class="swap"><use href="#swap" /></svg> Rongai, Kenya</p>
       </div>
       <div>
         <h4>Instagram</h4>

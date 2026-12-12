@@ -33,6 +33,24 @@ function heroIn() {
   gsap.from(".hero-98", { opacity: 0, scale: .9, duration: 1.6, ease: "power2.out" });
 }
 
+/* ---------- day / night theme ---------- */
+const root = document.documentElement, themeBtn = $("#themeBtn");
+function themeTitle() {
+  const s = window.sun98(new Date()), f = d => d.toLocaleTimeString("en-KE", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Nairobi" });
+  themeBtn.title = `Auto: day mode ${f(s.rise)} to ${f(s.set)} (Nairobi). Click to switch.`;
+}
+themeBtn.addEventListener("click", () => {
+  const next = root.dataset.theme === "light" ? "dark" : "light";
+  root.dataset.theme = next;
+  try { next === window.autoTheme98() ? sessionStorage.removeItem("theme98") : sessionStorage.setItem("theme98", next); } catch (e) {}
+});
+setInterval(() => { // follow sunrise / sunset live unless the visitor picked a mode
+  let manual = null; try { manual = sessionStorage.getItem("theme98"); } catch (e) {}
+  if (!manual) root.dataset.theme = window.autoTheme98();
+  themeTitle();
+}, 60000);
+themeTitle();
+
 /* ---------- nav ---------- */
 const nav = $("#nav");
 addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 40), { passive: true });
