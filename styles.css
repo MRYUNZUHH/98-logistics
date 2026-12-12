@@ -57,12 +57,14 @@ svg use { color: inherit; }
 .bus-led { fill: var(--stripe2); }
 .bus-light { fill: #fff6a8; }
 .bus-98 { font: 400 18px var(--display); fill: var(--stripe); stroke: var(--glass, #0a0a0a); stroke-width: 1.2; paint-order: stroke; letter-spacing: .5px; }
-.ico-bus { width: 44px; height: 28px; }
+.ico-bus { height: 28px; width: auto; max-width: 50px; }
 
 /* ---------- loader ---------- */
 .loader { position: fixed; inset: 0; z-index: 1000; background: var(--bg); display: grid; place-items: center; align-content: center; gap: 20px; }
-.loader-road { width: min(520px, 80vw); height: 60px; position: relative; border-bottom: 2px dashed rgba(var(--accent-rgb),.45); }
-.loader-bus { position: absolute; bottom: -6px; left: 0; width: 220px; height: auto; transform: translateX(-130%); }
+.loader-road { width: min(860px, 92vw); height: 100px; position: relative; overflow: visible; border-bottom: 2px dashed rgba(var(--accent-rgb),.45); }
+.loader-convoy { position: absolute; bottom: -4px; left: 0; display: flex; gap: 22px; align-items: flex-end; transform: translateX(-105%); }
+.loader-convoy img { height: 86px; width: auto; filter: drop-shadow(0 4px 12px rgba(var(--accent-rgb),.45)); }
+.loader-convoy img:last-child { height: 96px; }
 .loader-count { font: 400 clamp(5rem, 16vw, 11rem) var(--display); line-height: .9; color: var(--accent); }
 .loader-tag { font-family: var(--tag); color: var(--muted); letter-spacing: .05em; }
 .loader.done { transform: translateY(-100%); transition: transform .9s var(--ease); }
@@ -156,7 +158,7 @@ h2 .swap { width: .8em; height: .55em; vertical-align: .12em; }
 .ticker-track { display: flex; width: max-content; animation: tick 40s linear infinite; }
 .ticker-set { display: flex; align-items: center; gap: 30px; padding-right: 30px; }
 .ticker span { font: 400 1.7rem var(--display); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
-.ticker .bus98 { width: 64px; height: 40px; flex: none; }
+.ticker .bus98 { height: 44px; width: auto; flex: none; }
 .ticker .swap { width: 1.1em; height: .7em; color: var(--accent); }
 @keyframes tick { to { transform: translateX(-50%); } }
 
@@ -230,8 +232,8 @@ h2 { font: 400 clamp(2.8rem, 6.5vw, 6rem) var(--display); line-height: .92; text
 .route-svg { position: absolute; inset: 30px 0 40px; width: 100%; height: calc(100% - 70px); }
 .route-svg path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 14 10; animation: dash 1.5s linear infinite; filter: drop-shadow(0 0 6px rgba(var(--accent-rgb),.6)); }
 @keyframes dash { to { stroke-dashoffset: -24; } }
-.route-bus { position: absolute; left: 0; top: 0; width: 130px; height: 82px; z-index: 3; will-change: transform; transition: opacity .5s; }
-.route-bus img { width: 100%; height: 100%; }
+.route-bus { position: absolute; left: 0; top: 0; height: 84px; z-index: 3; will-change: transform; transition: opacity .5s; }
+.route-bus img { height: 100%; width: auto; display: block; }
 .stop { position: absolute; display: grid; gap: 2px; z-index: 2; }
 .stop b { font: 400 1.6rem var(--display); text-transform: uppercase; }
 .stop small { color: var(--muted); }
@@ -273,8 +275,8 @@ blockquote cite { display: block; font: 500 .85rem var(--body); color: var(--mut
 .progress { position: relative; margin-bottom: 38px; padding-top: 30px; }
 .progress-line { height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; }
 .progress-fill { height: 100%; width: 0; background: var(--accent); transition: width .6s var(--ease); }
-.progress-bus { position: absolute; top: -22px; left: 0; width: 76px; height: 48px; transform: translateX(-10%); transition: left .6s var(--ease); }
-.progress-bus img { width: 100%; height: 100%; }
+.progress-bus { position: absolute; top: -22px; left: 0; height: 50px; transform: translateX(-10%); transition: left .6s var(--ease); }
+.progress-bus img { height: 100%; width: auto; display: block; }
 .progress { padding-top: 40px; }
 .progress-steps { list-style: none; display: flex; justify-content: space-between; margin-top: 12px; }
 .progress-steps li { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
@@ -326,7 +328,7 @@ legend { font: 400 2.2rem var(--display); text-transform: uppercase; margin-bott
 .ticket-tear::before, .ticket-tear::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); }
 .ticket-tear::before { left: -12px; } .ticket-tear::after { right: -12px; }
 .ticket-foot { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: .9rem; }
-.ticket-foot .bus98 { width: 72px; height: 45px; }
+.ticket-foot .bus98 { height: 46px; width: auto; }
 
 /* ---------- footer ---------- */
 .footer { padding: 120px 6vw 40px; border-top: 1px solid var(--line); }
@@ -341,7 +343,7 @@ legend { font: 400 2.2rem var(--display); text-transform: uppercase; margin-bott
 .footer-small { color: var(--muted); font-size: .8rem; margin-top: 26px; }
 
 .float-cta { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: none; align-items: center; gap: 8px; padding: 12px 18px 12px 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; box-shadow: 0 10px 30px rgba(var(--accent-rgb),.4); }
-.float-cta .bus98 { width: 46px; height: 29px; }
+.float-cta .bus98 { height: 28px; width: auto; }
 
 /* ---------- reveal (no-JS safe) ---------- */
 .js .rv { opacity: 0; transform: translateY(40px); }
@@ -413,3 +415,20 @@ legend { font: 400 2.2rem var(--display); text-transform: uppercase; margin-bott
 .bus98 { display: inline-block; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(var(--accent-rgb), .45)); pointer-events: none; }
 .btn .bus98, .float-cta .bus98 { filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
 .progress .progress-line { margin-top: 6px; }
+.bus98[data-cycle] { transition: opacity .35s; }
+.bus98.swapping { opacity: 0; }
+
+/* fleet fits shorter laptop screens while pinned */
+@media (min-width: 1001px) and (max-height: 820px) {
+  .fleet-pin { padding: 92px 0 24px; }
+  .fleet-head { margin-bottom: 22px; display: grid; grid-template-columns: auto 1fr; align-items: end; column-gap: 40px; }
+  .fleet-head .kicker { grid-column: 1 / -1; margin-bottom: 8px; }
+  .fleet-head h2 { font-size: clamp(2.4rem, 4.6vw, 3.6rem); }
+  .fleet-head .muted { margin: 0 0 6px; font-size: .95rem; }
+  .bus-img { aspect-ratio: 16 / 9; }
+  .bus-card { width: min(420px, 80vw); }
+  .bus-info { padding: 16px 20px; }
+  .bus-info h3 { font-size: 1.6rem; margin: 6px 0 4px; }
+  .bus-info p { font-size: .88rem; }
+  .bus-info .link-arrow { margin-top: 8px; }
+}

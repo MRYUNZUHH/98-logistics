@@ -6,6 +6,19 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const hasGSAP = typeof window.gsap !== "undefined";
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isDesktop = () => innerWidth > 1000;
+const BUSES = ["images/bus-red.webp", "images/bus-white.webp", "images/bus-black.webp", "images/bus-pink.webp"];
+BUSES.forEach(s => { const i = new Image(); i.src = s; }); // preload
+
+// every bus gets a turn: ticker alternates, small icons rotate
+$$(".ticker .bus98").forEach((img, i) => (img.src = BUSES[i % BUSES.length]));
+let busTurn = 0;
+setInterval(() => {
+  busTurn = (busTurn + 1) % BUSES.length;
+  $$(".bus98[data-cycle]").forEach(img => {
+    img.classList.add("swapping");
+    setTimeout(() => { img.src = BUSES[busTurn]; img.classList.remove("swapping"); }, 350);
+  });
+}, 2600);
 document.documentElement.classList.add("js");
 if (hasGSAP && window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
 
@@ -20,8 +33,8 @@ function runLoader(done) {
     setTimeout(() => loader.remove(), 900);
     done();
   }});
-  tl.to(".loader-bus", { x: () => $(".loader-road").offsetWidth + 10, duration: 1.6, ease: "power2.inOut" }, 0)
-    .to(counter, { v: 98, duration: 1.5, ease: "power2.out", onUpdate: () => (num.textContent = Math.round(counter.v)) }, 0)
+  tl.to(".loader-convoy", { x: () => $(".loader-road").offsetWidth + 20, duration: 1.9, ease: "power2.inOut" }, 0)
+    .to(counter, { v: 98, duration: 1.8, ease: "power2.out", onUpdate: () => (num.textContent = Math.round(counter.v)) }, 0)
     .to(".loader-count, .loader-tag", { opacity: 0, y: -20, duration: .3 }, "+=.1");
 }
 
@@ -116,11 +129,11 @@ addEventListener("mousemove", e => { tx = e.clientX + 170; ty = e.clientY; });
   const path = $("#routePath"), svg = $(".route-svg"), bus = $(".route-bus"), map = $(".route-map");
   if (!path) return;
   const len = path.getTotalLength();
-  let t = 0, visible = false;
+  let t = 0, lap = 0, visible = false;
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(map);
   function frame() {
     // one-way run CBD -> Rongai, fade out, start again (bus always faces forward)
-    if (visible && !reduce) { t += 0.0018; if (t > 1.08) t = -0.04; }
+    if (visible && !reduce) { t += 0.0018; if (t > 1.08) { t = -0.04; lap = (lap + 1) % BUSES.length; $("#routeBusImg").src = BUSES[lap]; } }
     const tt = Math.min(Math.max(t, 0), 1);
     bus.style.opacity = t < 0 || t > 1 ? 0 : 1;
     const vb = svg.viewBox.baseVal, r = svg.getBoundingClientRect(), mr = map.getBoundingClientRect();
@@ -147,7 +160,8 @@ function showStep(i) {
   labels.forEach((l, k) => l.classList.toggle("active", k <= i));
   const pct = (i / (steps.length - 1)) * 100;
   $("#progFill").style.width = pct + "%";
-  $("#progBus").style.left = `calc(${pct}% - ${pct / 100 * 64}px)`;
+  $("#progBus").style.left = `calc(${pct}% - ${pct / 100 * $("#progBus").offsetWidth}px)`;
+  $("#progBusImg").src = BUSES[i % BUSES.length];
   prevBtn.style.visibility = i ? "visible" : "hidden";
   nextBtn.textContent = i === steps.length - 1 ? "Send on WhatsApp" : "Next";
   err.textContent = "";
@@ -246,6 +260,18 @@ function send() {
 showStep(0);
 updateSummary();
 $("#yr").textContent = new Date().getFullYear();
+
+/* ---------- keep scroll animations measured correctly ---------- */
+function refreshST() { if (window.ScrollTrigger) ScrollTrigger.refresh(); }
+let rT;
+const queueRefresh = () => { clearTimeout(rT); rT = setTimeout(refreshST, 150); };
+addEventListener("load", queueRefresh);
+if (document.fonts) document.fonts.ready.then(queueRefresh);
+$$("img").forEach(img => { if (!img.complete) img.addEventListener("load", queueRefresh, { once: true }); });
+if ("ResizeObserver" in window) {
+  let lastH = 0;
+  new ResizeObserver(() => { const h = document.body.scrollHeight; if (Math.abs(h - lastH) > 2) { lastH = h; queueRefresh(); } }).observe(document.body);
+}
 
 /* ---------- start ---------- */
 runLoader(() => { heroIn(); reveals(); fleetScroll(); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
