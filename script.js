@@ -116,21 +116,21 @@ addEventListener("mousemove", e => { tx = e.clientX + 170; ty = e.clientY; });
   const path = $("#routePath"), svg = $(".route-svg"), bus = $(".route-bus"), map = $(".route-map");
   if (!path) return;
   const len = path.getTotalLength();
-  let t = 0, dir = 1, visible = false;
+  let t = 0, visible = false;
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(map);
   function frame() {
-    if (visible && !reduce) {
-      t += dir * 0.0022;
-      if (t >= 1 || t <= 0) { dir *= -1; t = Math.min(Math.max(t, 0), 1); }
-    }
+    // one-way run CBD -> Rongai, fade out, start again (bus always faces forward)
+    if (visible && !reduce) { t += 0.0018; if (t > 1.08) t = -0.04; }
+    const tt = Math.min(Math.max(t, 0), 1);
+    bus.style.opacity = t < 0 || t > 1 ? 0 : 1;
     const vb = svg.viewBox.baseVal, r = svg.getBoundingClientRect(), mr = map.getBoundingClientRect();
     const sx = r.width / vb.width, sy = r.height / vb.height;
-    const p = path.getPointAtLength(t * len), p2 = path.getPointAtLength(Math.min(t * len + 2, len));
-    const p0 = path.getPointAtLength(Math.max(t * len - 2, 0));
-    const ang = Math.atan2((p2.y - p0.y) * sy, (p2.x - p0.x) * sx) * 180 / Math.PI;
+    const p = path.getPointAtLength(tt * len), p2 = path.getPointAtLength(Math.min(tt * len + 2, len));
+    const p0 = path.getPointAtLength(Math.max(tt * len - 2, 0));
+    const ang = Math.atan2((p2.y - p0.y) * sy, (p2.x - p0.x) * sx) * 180 / Math.PI * 0.5;
     const x = r.left - mr.left + p.x * sx - bus.offsetWidth / 2;
-    const y = r.top - mr.top + p.y * sy - bus.offsetHeight + 6;
-    bus.style.transform = `translate(${x}px, ${y}px) rotate(${ang}deg) scaleX(${dir})`;
+    const y = r.top - mr.top + p.y * sy - bus.offsetHeight + 10;
+    bus.style.transform = `translate(${x}px, ${y}px) rotate(${ang}deg)`;
     requestAnimationFrame(frame);
   }
   frame();

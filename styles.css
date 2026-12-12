@@ -57,12 +57,12 @@ svg use { color: inherit; }
 .bus-led { fill: var(--stripe2); }
 .bus-light { fill: #fff6a8; }
 .bus-98 { font: 400 18px var(--display); fill: var(--stripe); stroke: var(--glass, #0a0a0a); stroke-width: 1.2; paint-order: stroke; letter-spacing: .5px; }
-.ico-bus { width: 44px; height: 19px; color: var(--on-accent); --glass: var(--accent); --stripe: var(--accent); --stripe2: var(--on-accent); }
+.ico-bus { width: 44px; height: 28px; }
 
 /* ---------- loader ---------- */
 .loader { position: fixed; inset: 0; z-index: 1000; background: var(--bg); display: grid; place-items: center; align-content: center; gap: 20px; }
 .loader-road { width: min(520px, 80vw); height: 60px; position: relative; border-bottom: 2px dashed rgba(var(--accent-rgb),.45); }
-.loader-bus { position: absolute; bottom: 2px; left: 0; width: 150px; height: 64px; color: var(--ink); transform: translateX(-130%); }
+.loader-bus { position: absolute; bottom: -6px; left: 0; width: 220px; height: auto; transform: translateX(-130%); }
 .loader-count { font: 400 clamp(5rem, 16vw, 11rem) var(--display); line-height: .9; color: var(--accent); }
 .loader-tag { font-family: var(--tag); color: var(--muted); letter-spacing: .05em; }
 .loader.done { transform: translateY(-100%); transition: transform .9s var(--ease); }
@@ -156,7 +156,7 @@ h2 .swap { width: .8em; height: .55em; vertical-align: .12em; }
 .ticker-track { display: flex; width: max-content; animation: tick 40s linear infinite; }
 .ticker-set { display: flex; align-items: center; gap: 30px; padding-right: 30px; }
 .ticker span { font: 400 1.7rem var(--display); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; }
-.ticker svg { width: 64px; height: 27px; color: var(--ink); flex: none; }
+.ticker .bus98 { width: 64px; height: 40px; flex: none; }
 .ticker .swap { width: 1.1em; height: .7em; color: var(--accent); }
 @keyframes tick { to { transform: translateX(-50%); } }
 
@@ -165,7 +165,8 @@ h2 .swap { width: .8em; height: .55em; vertical-align: .12em; }
 .stat { padding: 46px 6vw 40px 3vw; border-right: 1px solid var(--line); }
 .stat:first-child { padding-left: 6vw; }
 .stat:last-child { border-right: 0; }
-.stat b { display: block; font: 400 clamp(2.4rem, 4.5vw, 4rem) var(--display); line-height: 1; color: var(--ink); }
+.stat b { display: block; font: 400 clamp(2.2rem, 3.8vw, 3.6rem) var(--display); line-height: 1; color: var(--ink); white-space: nowrap; }
+.stat .swap { width: .7em; height: .5em; vertical-align: .1em; margin: 0 .05em; }
 .stat span { color: var(--muted); font-size: .9rem; }
 
 /* ---------- shared section ---------- */
@@ -229,8 +230,8 @@ h2 { font: 400 clamp(2.8rem, 6.5vw, 6rem) var(--display); line-height: .92; text
 .route-svg { position: absolute; inset: 30px 0 40px; width: 100%; height: calc(100% - 70px); }
 .route-svg path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 14 10; animation: dash 1.5s linear infinite; filter: drop-shadow(0 0 6px rgba(var(--accent-rgb),.6)); }
 @keyframes dash { to { stroke-dashoffset: -24; } }
-.route-bus { position: absolute; left: 0; top: 0; width: 110px; height: 47px; color: var(--ink); z-index: 3; will-change: transform; }
-.route-bus svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 14px rgba(0,0,0,.6)); }
+.route-bus { position: absolute; left: 0; top: 0; width: 130px; height: 82px; z-index: 3; will-change: transform; transition: opacity .5s; }
+.route-bus img { width: 100%; height: 100%; }
 .stop { position: absolute; display: grid; gap: 2px; z-index: 2; }
 .stop b { font: 400 1.6rem var(--display); text-transform: uppercase; }
 .stop small { color: var(--muted); }
@@ -272,8 +273,9 @@ blockquote cite { display: block; font: 500 .85rem var(--body); color: var(--mut
 .progress { position: relative; margin-bottom: 38px; padding-top: 30px; }
 .progress-line { height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; }
 .progress-fill { height: 100%; width: 0; background: var(--accent); transition: width .6s var(--ease); }
-.progress-bus { position: absolute; top: -6px; left: 0; width: 72px; height: 31px; color: var(--ink); transform: translateX(-10%); transition: left .6s var(--ease); }
-.progress-bus svg { width: 100%; height: 100%; }
+.progress-bus { position: absolute; top: -22px; left: 0; width: 76px; height: 48px; transform: translateX(-10%); transition: left .6s var(--ease); }
+.progress-bus img { width: 100%; height: 100%; }
+.progress { padding-top: 40px; }
 .progress-steps { list-style: none; display: flex; justify-content: space-between; margin-top: 12px; }
 .progress-steps li { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .progress-steps li.active { color: var(--ink); }
@@ -324,7 +326,7 @@ legend { font: 400 2.2rem var(--display); text-transform: uppercase; margin-bott
 .ticket-tear::before, .ticket-tear::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--bg); }
 .ticket-tear::before { left: -12px; } .ticket-tear::after { right: -12px; }
 .ticket-foot { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: .9rem; }
-.ticket-foot svg { width: 70px; height: 30px; color: var(--bg); --glass: var(--ink); }
+.ticket-foot .bus98 { width: 72px; height: 45px; }
 
 /* ---------- footer ---------- */
 .footer { padding: 120px 6vw 40px; border-top: 1px solid var(--line); }
@@ -339,7 +341,7 @@ legend { font: 400 2.2rem var(--display); text-transform: uppercase; margin-bott
 .footer-small { color: var(--muted); font-size: .8rem; margin-top: 26px; }
 
 .float-cta { position: fixed; right: 16px; bottom: 16px; z-index: 60; display: none; align-items: center; gap: 8px; padding: 12px 18px 12px 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; box-shadow: 0 10px 30px rgba(var(--accent-rgb),.4); }
-.float-cta svg { width: 50px; height: 21px; color: var(--on-accent); --glass: var(--accent); --stripe: var(--accent); --stripe2: var(--on-accent); }
+.float-cta .bus98 { width: 46px; height: 29px; }
 
 /* ---------- reveal (no-JS safe) ---------- */
 .js .rv { opacity: 0; transform: translateY(40px); }
@@ -406,3 +408,8 @@ legend { font: 400 2.2rem var(--display); text-transform: uppercase; margin-bott
 [data-theme="light"] .i-moon { transform: translateY(-26px); opacity: 0; }
 [data-theme="light"] .plate { box-shadow: 0 0 0 2px #f4cf1d, 0 18px 40px rgba(0,0,0,.2); }
 [data-theme="light"] .crew img { filter: grayscale(.6); }
+
+/* the real 98 bus, used as the site icon */
+.bus98 { display: inline-block; object-fit: contain; filter: drop-shadow(0 3px 8px rgba(var(--accent-rgb), .45)); pointer-events: none; }
+.btn .bus98, .float-cta .bus98 { filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+.progress .progress-line { margin-top: 6px; }
