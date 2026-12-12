@@ -3,274 +3,467 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>98 Logistics — Ninety98eight | Airport Transfers, Private Hire & Event Rides, Nairobi</title>
-  <meta name="description" content="98 Logistics × 98 SACCO. Flight 100W on Embakasi ⇄ Rongai. Airport transfers, private hire, concerts, weddings, campus trips and road trips. No risk, no story." />
-  <meta property="og:title" content="98 Logistics — 98 to the world 🌎" />
-  <meta property="og:description" content="Airport transfers, private hire & event rides in Nairobi. Serving Greatness." />
-  <meta property="og:image" content="images/hero.jpg" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <title>98 Logistics | Airport Transfers, Private Hire &amp; Event Rides, Nairobi</title>
+  <meta name="description" content="98 Logistics × 98 SACCO. Nairobi CBD ⇄ Rongai. Book airport transfers, private hire and event rides on Nairobi's most talked-about nganyas. No risk, no story." />
+  <meta property="og:title" content="98 Logistics | 98 to the world" />
+  <meta property="og:description" content="Airport transfers, private hire and event rides in Nairobi. Serving Greatness." />
+  <meta property="og:image" content="images/og.jpg" />
+  <meta name="theme-color" content="#060606" />
   <link rel="icon" href="images/crest.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <div class="grain" aria-hidden="true"></div>
+<body class="is-loading">
+
+  <!-- reusable 98 bus icon -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bus" viewBox="0 0 128 52">
+      <rect x="10" y="2" width="96" height="3" rx="1.5" class="bus-led" />
+      <path d="M6 9 Q6 6 9 6 H104 Q110 6 114 12 L122 26 Q124 29 124 33 V40 Q124 43 121 43 H9 Q6 43 6 40 Z" class="bus-body" />
+      <path d="M104 10 H108 Q111 10 113 13 L119 25 H104 Z" class="bus-glass" />
+      <rect x="12" y="11" width="16" height="12" rx="2" class="bus-glass" />
+      <rect x="32" y="11" width="16" height="12" rx="2" class="bus-glass" />
+      <rect x="52" y="11" width="16" height="12" rx="2" class="bus-glass" />
+      <rect x="72" y="11" width="16" height="12" rx="2" class="bus-glass" />
+      <rect x="91" y="11" width="9" height="24" rx="1.5" class="bus-glass" />
+      <text x="48" y="37" class="bus-98">98</text>
+      <rect x="117" y="33" width="6" height="3" rx="1" class="bus-light" />
+      <circle cx="30" cy="44" r="7.5" class="bus-wheel" /><circle cx="30" cy="44" r="3" class="bus-hub" />
+      <circle cx="100" cy="44" r="7.5" class="bus-wheel" /><circle cx="100" cy="44" r="3" class="bus-hub" />
+    </symbol>
+  </svg>
+
+  <!-- PRELOADER -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-road">
+      <svg class="loader-bus"><use href="#bus" /></svg>
+    </div>
+    <div class="loader-count"><span id="loadNum">0</span></div>
+    <p class="loader-tag">No risk. No story.</p>
+  </div>
+
+  <div class="led-strip" aria-hidden="true"></div>
 
   <!-- NAV -->
-  <header class="nav">
-    <a href="#top" class="logo"><img src="images/crest.jpg" alt="98 Logistics crest" />98<span>LOGISTICS</span></a>
+  <header class="nav" id="nav">
+    <a href="#top" class="logo">
+      <img src="images/crest.jpg" alt="" />
+      <span class="logo-word"><b>98</b> Logistics</span>
+    </a>
     <nav class="nav-links" id="navLinks">
       <a href="#fleet">Fleet</a>
       <a href="#services">Services</a>
-      <a href="#airport">Airport</a>
+      <a href="#route">Route</a>
+      <a href="#xp">98XP</a>
       <a href="#crew">Crew</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#book" class="btn btn-sm">Book Now</a>
     </nav>
-    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
+    <a href="#book" class="btn btn-sm nav-cta">Book a ride</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
   </header>
 
   <!-- HERO -->
   <section class="hero" id="top">
-    <div class="hero-bg" style="--img:url('images/hero.jpg')"></div>
-    <div class="hero-content">
-      <p class="tag reveal">🇰🇪 98 SACCO · Embakasi ⇄ Rongai · Flight 100W</p>
-      <h1 class="hero-title reveal">
-        <span class="line">NINETY</span>
-        <span class="line outline">98</span>
-        <span class="line accent">EIGHT</span>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-98" aria-hidden="true">98</div>
+
+    <div class="hero-left">
+      <p class="eyebrow h-anim">98 Logistics <i></i> 98 SACCO <i></i> Nairobi CBD ⇄ Rongai</p>
+      <h1 class="hero-title">
+        <span class="mask"><span class="h-line">No risk.</span></span>
+        <span class="mask"><span class="h-line outline">No story.</span></span>
       </h1>
-      <p class="hero-sub reveal">Airport transfers, private hire and event rides in the loudest whip in Nairobi. <b>Serving Greatness.</b></p>
-      <div class="hero-ctas reveal">
-        <a href="#book" class="btn">Book the ride →</a>
-        <a href="#fleet" class="btn btn-ghost">Meet the fleet</a>
-      </div>
+      <p class="hero-sub h-anim">Airport transfers, private hire and event rides on Nairobi's most talked-about nganyas. Serving Greatness, every trip.</p>
+
+      <form class="quick-book h-anim" id="quickBook">
+        <label>
+          <span>Service</span>
+          <select name="service">
+            <option>Airport transfer</option>
+            <option>Private hire</option>
+            <option>Event / Concert</option>
+            <option>Wedding</option>
+            <option>Corporate</option>
+            <option>Campus / Road trip</option>
+          </select>
+        </label>
+        <label>
+          <span>Date</span>
+          <input type="date" name="date" />
+        </label>
+        <label>
+          <span>Passengers</span>
+          <input type="number" name="pax" min="1" max="300" value="20" />
+        </label>
+        <button class="btn" type="submit">Get a quote <svg class="ico-bus"><use href="#bus" /></svg></button>
+      </form>
     </div>
-    <div class="sticker" aria-hidden="true">NO RISK<br/>NO STORY</div>
-    <div class="plate reveal" aria-hidden="true"><small>KENYA</small>KDY 100W</div>
+
+    <div class="hero-reel h-anim">
+      <div class="reel-frame">
+        <video autoplay muted loop playsinline preload="metadata" poster="images/reel-poster.jpg">
+          <source src="video/hero.mp4" type="video/mp4" />
+        </video>
+        <div class="reel-tag"><span class="dot"></span> The new kids, 2026</div>
+      </div>
+      <div class="plate" aria-hidden="true"><small>KENYA</small>KDY 100W</div>
+    </div>
+
+    <a href="#fleet" class="scroll-cue" aria-label="Scroll"><span></span></a>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>98 TO THE WORLD 🌎 ✦ SERVING GREATNESS ✦ NO RISK NO STORY ✦ EMBAKASI ⇄ RONGAI ✦ AIRPORT TRANSFERS ✦ PRIVATE HIRE ✦ RAPTOR FAM ✦ </span>
-      <span>98 TO THE WORLD 🌎 ✦ SERVING GREATNESS ✦ NO RISK NO STORY ✦ EMBAKASI ⇄ RONGAI ✦ AIRPORT TRANSFERS ✦ PRIVATE HIRE ✦ RAPTOR FAM ✦ </span>
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <div class="ticker-set">
+        <span>98 to the world</span><svg><use href="#bus" /></svg>
+        <span>Serving Greatness</span><svg><use href="#bus" /></svg>
+        <span>Nairobi ⇄ Rongai</span><svg><use href="#bus" /></svg>
+        <span>Airport transfers</span><svg><use href="#bus" /></svg>
+        <span>Private hire</span><svg><use href="#bus" /></svg>
+        <span>We show up. We deliver. We repeat.</span><svg><use href="#bus" /></svg>
+      </div>
+      <div class="ticker-set">
+        <span>98 to the world</span><svg><use href="#bus" /></svg>
+        <span>Serving Greatness</span><svg><use href="#bus" /></svg>
+        <span>Nairobi ⇄ Rongai</span><svg><use href="#bus" /></svg>
+        <span>Airport transfers</span><svg><use href="#bus" /></svg>
+        <span>Private hire</span><svg><use href="#bus" /></svg>
+        <span>We show up. We deliver. We repeat.</span><svg><use href="#bus" /></svg>
+      </div>
     </div>
   </div>
 
-  <!-- MANIFESTO -->
-  <section class="section manifesto">
-    <div class="manifesto-text">
-      <p class="kicker">The motto</p>
-      <h2>We show up.<br/>We deliver.<br/><span class="marker">We repeat.</span></h2>
-      <p class="lead">98 Logistics runs under <b>98 SACCO</b>, the official 98 nganya family on the Embakasi × Rongai route. Every ride is built for comfort, safety and a smooth journey, with enough sound and light to make it a story.</p>
-      <div class="chips">
-        <span>🛡️ Safe &amp; professional</span><span>🔊 Sound system</span><span>💡 LED interior</span><span>📸 Photo-ready</span><span>🕐 On time</span>
-      </div>
-    </div>
-    <figure class="manifesto-img reveal"><img src="images/can.jpg" alt="No Risk No Story can with MCMXCVIII branding" loading="lazy" /></figure>
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat"><b data-count="5">0</b><span>Nganyas in the 98 family</span></div>
+    <div class="stat"><b data-count="55" data-suffix="K+">0</b><span>Raptor Fam following</span></div>
+    <div class="stat"><b>CBD⇄RGI</b><span>Daily route, Flight 100W</span></div>
+    <div class="stat"><b>98XP</b><span>Nganya Street Experience, KICC</span></div>
   </section>
 
-  <!-- FLEET -->
-  <section class="section" id="fleet">
-    <div class="section-head">
-      <p class="kicker">01 / The Fleet</p>
-      <h2>Pick your<br/><span class="marker">ride.</span></h2>
+  <!-- FLEET (horizontal scroll) -->
+  <section class="fleet" id="fleet">
+    <div class="fleet-pin">
+      <div class="fleet-head">
+        <p class="kicker">01 — The fleet</p>
+        <h2>Pick your <em>ride.</em></h2>
+        <p class="muted">Drag or scroll. Every bus is available for hire, alone or in convoy.</p>
+      </div>
+      <div class="fleet-track" id="fleetTrack">
+        <article class="bus-card">
+          <div class="bus-img"><img src="images/new-pair.jpg" alt="Two new red, green and black 98 nganyas" loading="lazy" /></div>
+          <div class="bus-info">
+            <span class="num">01</span>
+            <div>
+              <span class="pill red">Just dropped</span>
+              <h3>The New Kids</h3>
+              <p>Red, green and black, with MCMXCVIII down the side and neon from bumper to roof. The latest addition to the 98 fleet.</p>
+            </div>
+            <a href="#book" class="link-arrow" data-bus="The New Kids">Book this ride</a>
+          </div>
+        </article>
+        <article class="bus-card">
+          <div class="bus-img"><img src="images/front.jpg" alt="Ninety98eight white nganya" loading="lazy" /></div>
+          <div class="bus-info">
+            <span class="num">02</span>
+            <div>
+              <span class="pill">Flight 100W</span>
+              <h3>Ninety98eight</h3>
+              <p>The flagship. Chrome grille, ice-blue LEDs and NINETY 98 EIGHT across the screen. Driver 001 at the wheel.</p>
+            </div>
+            <a href="#book" class="link-arrow" data-bus="Ninety98eight (100W)">Book this ride</a>
+          </div>
+        </article>
+        <article class="bus-card">
+          <div class="bus-img"><img src="images/black-side.jpg" alt="MCMXCVIII black and white nganya" loading="lazy" /></div>
+          <div class="bus-info">
+            <span class="num">03</span>
+            <div>
+              <span class="pill">The OG</span>
+              <h3>MCMXCVIII</h3>
+              <p>1998 in Roman numerals, sprayed in black and white. The bus that started the 98 movement.</p>
+            </div>
+            <a href="#book" class="link-arrow" data-bus="MCMXCVIII">Book this ride</a>
+          </div>
+        </article>
+        <article class="bus-card">
+          <div class="bus-img"><img src="images/pink.jpg" alt="Pink 98 nganya Montana" loading="lazy" /></div>
+          <div class="bus-info">
+            <span class="num">04</span>
+            <div>
+              <span class="pill pink">Montana</span>
+              <h3>The Pink 98</h3>
+              <p>Hot pink and fully lit. Made for birthdays, girls' trips and night rides that end up on everyone's story.</p>
+            </div>
+            <a href="#book" class="link-arrow" data-bus="The Pink 98 (Montana)">Book this ride</a>
+          </div>
+        </article>
+        <article class="bus-card convoy-card">
+          <div class="bus-img"><img src="images/convoy.jpg" alt="98 fleet in convoy" loading="lazy" /></div>
+          <div class="bus-info">
+            <span class="num">05</span>
+            <div>
+              <span class="pill">Convoy</span>
+              <h3>The whole fleet</h3>
+              <p>Big wedding, company retreat, full campus? Roll out with every 98 bus at once.</p>
+            </div>
+            <a href="#book" class="link-arrow" data-bus="Full fleet / convoy">Book the convoy</a>
+          </div>
+        </article>
+      </div>
     </div>
-    <div class="fleet">
-      <article class="bus">
-        <div class="bus-img"><img src="images/front.jpg" alt="Ninety98eight white nganya, Flight 100W" loading="lazy" /></div>
-        <div class="bus-body">
-          <span class="pill">Flight 100W</span>
-          <h3>Ninety98eight</h3>
-          <p>The flagship. White, chrome grille, ice-blue LEDs and "NINETY 98 EIGHT" across the windscreen. Driver 001 at the wheel.</p>
-        </div>
-      </article>
-      <article class="bus">
-        <div class="bus-img"><img src="images/black-side.jpg" alt="Black and white MCMXCVIII nganya" loading="lazy" /></div>
-        <div class="bus-body">
-          <span class="pill">The OG</span>
-          <h3>MCMXCVIII</h3>
-          <p>1998 in Roman numerals, painted in black and white graffiti. The original 98 nganya that started the movement.</p>
-        </div>
-      </article>
-      <article class="bus">
-        <div class="bus-img"><img src="images/pink.jpg" alt="Pink 98 nganya" loading="lazy" /></div>
-        <div class="bus-body">
-          <span class="pill pink">New in the fam</span>
-          <h3>The Pink 98</h3>
-          <p>Hot pink and lit up. The newest member of the 98 family, built for birthdays, girls' trips and night rides.</p>
-        </div>
-      </article>
-    </div>
-    <p class="fleet-note">Need more than one? We roll in convoy. 🚌🚌🚌</p>
   </section>
 
   <!-- SERVICES -->
   <section class="section services" id="services">
     <div class="section-head">
-      <p class="kicker">02 / What we do</p>
-      <h2>Your plans.<br/><span class="marker">Our ride.</span></h2>
+      <p class="kicker">02 — What we do</p>
+      <h2>Your plans. <em>Our ride.</em></h2>
     </div>
-    <div class="svc-grid">
-      <a href="#airport" class="svc svc-big" style="--img:url('images/airport.jpg')"><span class="emoji">✈️</span><h3>Airport Transfers</h3><p>JKIA &amp; Wilson pickups and drop-offs, for groups, tourists and teams.</p></a>
-      <div class="svc" style="--img:url('images/front-wide.jpg')"><span class="emoji">🔒</span><h3>Private Hire</h3><p>"Private affairs." The whole bus, just your people.</p></div>
-      <div class="svc" style="--img:url('images/night.jpg')"><span class="emoji">🎤</span><h3>Concerts &amp; Events</h3><p>Pre-game starts the moment you board.</p></div>
-      <div class="svc" style="--img:url('images/black-3.jpg')"><span class="emoji">💍</span><h3>Weddings</h3><p>Bridal party &amp; guests, photo-ready.</p></div>
-      <div class="svc" style="--img:url('images/convoy-2.jpg')"><span class="emoji">🏢</span><h3>Corporate &amp; Brand</h3><p>Team building, launches, roadshows.</p></div>
-      <div class="svc svc-wide" style="--img:url('images/street.jpg')"><span class="emoji">🎓</span><h3>Campus &amp; Road Trips</h3><p>Comrades' trips, Naivasha, Mombasa, wherever.</p></div>
-      <div class="svc svc-wide" style="--img:url('images/black-2.jpg')"><span class="emoji">🎂</span><h3>Birthdays &amp; Party Rides</h3><p>Turn the city into your party venue.</p></div>
-    </div>
+    <ul class="svc-list" id="svcList">
+      <li data-img="images/airport.jpg" data-service="Airport transfer"><span class="svc-n">01</span><h3>Airport transfers</h3><p>JKIA, Wilson and SGR pickups and drop-offs for groups, tourists and teams.</p><i class="arrow"></i></li>
+      <li data-img="images/front-wide.jpg" data-service="Private hire"><span class="svc-n">02</span><h3>Private hire</h3><p>Private affairs. The whole bus, just your people, your playlist.</p><i class="arrow"></i></li>
+      <li data-img="images/xp-2.jpg" data-service="Event / Concert"><span class="svc-n">03</span><h3>Events &amp; concerts</h3><p>From 98XP at KICC to your next festival. The pre-game starts on board.</p><i class="arrow"></i></li>
+      <li data-img="images/black-3.jpg" data-service="Wedding"><span class="svc-n">04</span><h3>Weddings</h3><p>Move the bridal party and guests in something the photographer will thank you for.</p><i class="arrow"></i></li>
+      <li data-img="images/convoy-2.jpg" data-service="Corporate"><span class="svc-n">05</span><h3>Corporate &amp; brand</h3><p>Team building, launches, roadshows. A moving billboard people actually stop to film.</p><i class="arrow"></i></li>
+      <li data-img="images/street.jpg" data-service="Campus / Road trip"><span class="svc-n">06</span><h3>Campus &amp; road trips</h3><p>Comrades' trips, Naivasha, Nakuru, the coast. Upcountry never sounded this good.</p><i class="arrow"></i></li>
+    </ul>
+    <div class="svc-float" id="svcFloat" aria-hidden="true"><img alt="" /></div>
   </section>
 
-  <!-- AIRPORT FEATURE -->
+  <!-- AIRPORT -->
   <section class="airport" id="airport">
-    <div class="airport-img"><img src="images/airport.jpg" alt="Group of travellers in front of 98 Logistics bus at night" loading="lazy" /></div>
+    <div class="airport-img"><img src="images/airport.jpg" alt="Travellers in front of a 98 Logistics bus at night" loading="lazy" /></div>
     <div class="airport-copy">
-      <p class="kicker">03 / Flying in or out?</p>
-      <h2>Your journey<br/><span class="marker">deserves the best.</span></h2>
+      <p class="kicker">03 — Flying in or out?</p>
+      <h2>Your journey deserves <em>the best.</em></h2>
       <ul class="ticks">
-        <li>Safe, reliable &amp; professional crew</li>
-        <li>Space for the whole group and their luggage</li>
-        <li>Pickup to drop-off, no stress</li>
-        <li>Tourists, delegations, teams &amp; families</li>
+        <li>Safe, reliable and professional crew</li>
+        <li>Room for the whole group and their luggage</li>
+        <li>Pickup to drop-off, tracked on WhatsApp</li>
+        <li>Tourists, delegations, teams and families</li>
       </ul>
-      <a href="#book" class="btn" data-type="Airport transfer">Book an airport transfer →</a>
+      <a href="#book" class="btn" data-service="Airport transfer">Book an airport transfer</a>
     </div>
   </section>
 
   <!-- ROUTE -->
-  <section class="section route">
-    <div class="route-card" style="--img:url('images/convoy.jpg')">
-      <div class="route-inner">
-        <p class="kicker">04 / Daily route</p>
-        <div class="route-line">
-          <span>EMBAKASI</span><i class="route-dash"><b>🚌</b></i><span>RONGAI</span>
-        </div>
-        <p>Catch <b>Flight 100W</b> on the 98 SACCO route every day. "Hapa kwa Flight 100W ni kazi tu 💯"</p>
-      </div>
+  <section class="section route" id="route">
+    <div class="section-head">
+      <p class="kicker">04 — Daily route</p>
+      <h2>Nairobi <em>⇄</em> Rongai.</h2>
+      <p class="muted">Catch Flight 100W on the 98 SACCO route every day. "Hapa kwa Flight 100W ni kazi tu."</p>
+    </div>
+    <div class="route-map">
+      <svg viewBox="0 0 1000 260" preserveAspectRatio="none" class="route-svg" aria-hidden="true">
+        <path id="routePath" d="M40 200 C 220 200, 260 60, 460 80 S 760 230, 960 70" />
+      </svg>
+      <div class="route-bus"><svg><use href="#bus" /></svg></div>
+      <div class="stop stop-a"><span class="pin"></span><b>Nairobi CBD</b><small>Kise stage</small></div>
+      <div class="stop stop-b"><span class="pin"></span><b>Rongai</b><small>Ongata Rongai</small></div>
+    </div>
+  </section>
+
+  <!-- 98XP -->
+  <section class="xp" id="xp">
+    <div class="xp-copy">
+      <p class="kicker">05 — 98XP</p>
+      <h2>Nganya Street <em>Experience.</em></h2>
+      <p>The 98 family doesn't just move people. It throws the party too. 98XP brought Kenya's matatu culture to KICC on 5 December 2026: nganyas, DJs, artists and a crowd that showed up for the culture.</p>
+      <a href="https://www.instagram.com/98experience/" target="_blank" rel="noopener" class="link-arrow">See 98XP on Instagram</a>
+    </div>
+    <div class="xp-grid">
+      <img src="images/xp-1.jpg" alt="98XP performance" loading="lazy" />
+      <img src="images/xp-4.jpg" alt="98XP crowd" loading="lazy" />
+      <img src="images/xp-2.jpg" alt="98XP artist on stage" loading="lazy" />
     </div>
   </section>
 
   <!-- CREW -->
-  <section class="section" id="crew">
+  <section class="section crew-sec" id="crew">
     <div class="section-head">
-      <p class="kicker">05 / The Crew</p>
-      <h2>The faces of<br/><span class="marker">98.</span></h2>
-      <p class="lead">Uniformed, badge-carrying and always clean. The 98 crew are a big part of why people keep coming back.</p>
+      <p class="kicker">06 — The crew</p>
+      <h2>The faces of <em>98.</em></h2>
+      <p class="muted">Uniformed, badged and always clean. The crew is half the reason people come back.</p>
     </div>
     <div class="crew">
-      <figure><img src="images/crew-1.jpg" alt="98 crew member in branded shirt" loading="lazy" /></figure>
-      <figure><img src="images/crew-3.jpg" alt="98 crew with Ninety98eight bus" loading="lazy" /></figure>
-      <figure><img src="images/crew-2.jpg" alt="98 driver in orange vest" loading="lazy" /></figure>
+      <figure><img src="images/crew-1.jpg" alt="98 crew member" loading="lazy" /></figure>
+      <figure><img src="images/crew-3.jpg" alt="98 crew with the Ninety98eight bus" loading="lazy" /></figure>
+      <figure><img src="images/crew-2.jpg" alt="98 driver" loading="lazy" /></figure>
     </div>
   </section>
 
   <!-- RAPTOR FAM -->
   <section class="section fam">
-    <div class="fam-wrap">
-      <div>
-        <p class="kicker">06 / The Fam</p>
-        <h2>Raptor Family<br/><span class="marker">× 98 🇰🇪</span></h2>
-        <p class="lead">98 Logistics rolls with <a href="https://www.instagram.com/raptorfam_ke/" target="_blank" rel="noopener">@raptorfam_ke</a>, 55K+ strong in Kenya's nganya scene. "If you can't beat them, join them" 🔥</p>
-        <blockquote>"Mnataka 98 fleet ijoin routes gani zingine?"<cite>— Raptor Fam, 59 comments deep</cite></blockquote>
+    <div class="fam-copy">
+      <p class="kicker">07 — The family</p>
+      <h2>Raptor Family <em>× 98</em></h2>
+      <p class="muted">98 Logistics rolls with <a href="https://www.instagram.com/raptorfam_ke/" target="_blank" rel="noopener">@raptorfam_ke</a>, one of the biggest crews in Kenya's nganya scene.</p>
+      <blockquote>"Mnataka 98 fleet ijoin routes gani zingine?"<cite>Raptor Fam, 59 comments deep</cite></blockquote>
+    </div>
+    <div class="fam-imgs">
+      <img src="images/convoy-3.jpg" alt="Raptor Fam convoy" loading="lazy" />
+      <img src="images/new-rear.jpg" alt="Ninety Eight red bus lit at night" loading="lazy" />
+    </div>
+  </section>
+
+  <!-- GALLERY MARQUEE -->
+  <section class="gallery" aria-label="Gallery">
+    <div class="g-row">
+      <div class="g-track">
+        <img src="images/frame-a.jpg" alt="" loading="lazy" /><img src="images/front-green.jpg" alt="" loading="lazy" /><img src="images/crest-bus.jpg" alt="" loading="lazy" /><img src="images/night.jpg" alt="" loading="lazy" /><img src="images/frame-b.jpg" alt="" loading="lazy" /><img src="images/bw.jpg" alt="" loading="lazy" />
+        <img src="images/frame-a.jpg" alt="" loading="lazy" /><img src="images/front-green.jpg" alt="" loading="lazy" /><img src="images/crest-bus.jpg" alt="" loading="lazy" /><img src="images/night.jpg" alt="" loading="lazy" /><img src="images/frame-b.jpg" alt="" loading="lazy" /><img src="images/bw.jpg" alt="" loading="lazy" />
       </div>
-      <div class="fam-imgs">
-        <img src="images/convoy-3.jpg" alt="Raptor Fam convoy" loading="lazy" />
-        <img src="images/mood.jpg" alt="Mood nganya" loading="lazy" />
-        <img src="images/raptor-art.jpg" alt="Raptor Fam nganya artwork" loading="lazy" />
+    </div>
+    <div class="g-row reverse">
+      <div class="g-track">
+        <img src="images/art.jpg" alt="" loading="lazy" /><img src="images/frame-c.jpg" alt="" loading="lazy" /><img src="images/black-2.jpg" alt="" loading="lazy" /><img src="images/hero.jpg" alt="" loading="lazy" /><img src="images/frame-d.jpg" alt="" loading="lazy" /><img src="images/can.jpg" alt="" loading="lazy" />
+        <img src="images/art.jpg" alt="" loading="lazy" /><img src="images/frame-c.jpg" alt="" loading="lazy" /><img src="images/black-2.jpg" alt="" loading="lazy" /><img src="images/hero.jpg" alt="" loading="lazy" /><img src="images/frame-d.jpg" alt="" loading="lazy" /><img src="images/can.jpg" alt="" loading="lazy" />
       </div>
     </div>
   </section>
 
-  <!-- GALLERY -->
-  <section class="section" id="gallery">
-    <div class="section-head">
-      <p class="kicker">07 / Gallery</p>
-      <h2>Caught on<br/><span class="marker">camera.</span></h2>
-    </div>
-    <div class="masonry" id="masonry">
-      <img src="images/front-green.jpg" alt="Ninety98eight with green LEDs" loading="lazy" />
-      <img src="images/crest-bus.jpg" alt="98 Logistics crest on the rear" loading="lazy" />
-      <img src="images/art.jpg" alt="MCMXCVIII livery concept art" loading="lazy" />
-      <img src="images/night.jpg" alt="98 fleet lit up at night" loading="lazy" />
-      <img src="images/black-2.jpg" alt="MCMXCVIII side graffiti" loading="lazy" />
-      <img src="images/bw.jpg" alt="Ninety98eight in the city" loading="lazy" />
-      <img src="images/hero.jpg" alt="Ninety98eight at the petrol station" loading="lazy" />
-      <img src="images/convoy.jpg" alt="98 convoy" loading="lazy" />
-      <img src="images/front-wide.jpg" alt="Ninety98eight front" loading="lazy" />
-      <img src="images/street.jpg" alt="Ninety98eight in traffic" loading="lazy" />
-    </div>
-    <p class="credit">Photos: @98_100w, @98_logistics_, @raptorfam_ke, @lasty_editz, @matatuchronicles.ke and the photographers who shoot the culture 📸</p>
-  </section>
-
-  <!-- STEPS -->
-  <section class="section steps">
-    <div class="section-head">
-      <p class="kicker">08 / How it works</p>
-      <h2>Booked in<br/><span class="marker">3 steps.</span></h2>
-    </div>
-    <ol class="step-list">
-      <li><b>01</b><h3>Drop your details</h3><p>Date, pickup, destination, how many people.</p></li>
-      <li><b>02</b><h3>Get a quote on WhatsApp</h3><p>We hit you back fast with a price and availability.</p></li>
-      <li><b>03</b><h3>Pull up loud</h3><p>Pay your deposit, show up, and let the ride do the rest.</p></li>
-    </ol>
-  </section>
-
-  <!-- BOOK -->
+  <!-- BOOKING -->
   <section class="section book" id="book">
-    <div class="book-wrap">
-      <div class="book-copy">
-        <p class="kicker">09 / Book</p>
-        <h2>Lock the<br/><span class="marker">date.</span></h2>
-        <p>Fill this in and WhatsApp opens with your request ready to send.</p>
-        <img class="book-crest" src="images/crest.jpg" alt="98 Logistics crest" loading="lazy" />
+    <div class="section-head">
+      <p class="kicker">08 — Book</p>
+      <h2>Lock the <em>date.</em></h2>
+      <p class="muted">Four quick steps. Your request lands on WhatsApp, ready to send. We reply with price and availability.</p>
+    </div>
+
+    <div class="booker">
+      <div class="booker-main">
+        <div class="progress">
+          <div class="progress-line"><div class="progress-fill" id="progFill"></div></div>
+          <div class="progress-bus" id="progBus"><svg><use href="#bus" /></svg></div>
+          <ol class="progress-steps">
+            <li class="active">Service</li><li>Ride</li><li>Trip</li><li>You</li>
+          </ol>
+        </div>
+
+        <form id="bookForm" novalidate>
+          <!-- step 1 -->
+          <fieldset class="step active" data-step="0">
+            <legend>What's the move?</legend>
+            <div class="choice-grid">
+              <label class="choice"><input type="radio" name="service" value="Airport transfer" required /><span><b>Airport transfer</b><small>JKIA, Wilson, SGR</small></span></label>
+              <label class="choice"><input type="radio" name="service" value="Private hire" /><span><b>Private hire</b><small>The whole bus</small></span></label>
+              <label class="choice"><input type="radio" name="service" value="Event / Concert" /><span><b>Event / Concert</b><small>Pull up loud</small></span></label>
+              <label class="choice"><input type="radio" name="service" value="Wedding" /><span><b>Wedding</b><small>Bridal party &amp; guests</small></span></label>
+              <label class="choice"><input type="radio" name="service" value="Corporate" /><span><b>Corporate</b><small>Teams &amp; activations</small></span></label>
+              <label class="choice"><input type="radio" name="service" value="Campus / Road trip" /><span><b>Campus / Road trip</b><small>Anywhere in Kenya</small></span></label>
+            </div>
+          </fieldset>
+
+          <!-- step 2 -->
+          <fieldset class="step" data-step="1">
+            <legend>Pick your ride</legend>
+            <div class="choice-grid rides">
+              <label class="choice img"><input type="radio" name="bus" value="Any available" required /><span><i style="background-image:url(images/convoy-2.jpg)"></i><b>Any available</b><small>We'll match you</small></span></label>
+              <label class="choice img"><input type="radio" name="bus" value="The New Kids" /><span><i style="background-image:url(images/new-pair.jpg)"></i><b>The New Kids</b><small>Red &amp; green</small></span></label>
+              <label class="choice img"><input type="radio" name="bus" value="Ninety98eight (100W)" /><span><i style="background-image:url(images/front.jpg)"></i><b>Ninety98eight</b><small>Flight 100W</small></span></label>
+              <label class="choice img"><input type="radio" name="bus" value="MCMXCVIII" /><span><i style="background-image:url(images/black-side.jpg)"></i><b>MCMXCVIII</b><small>The OG</small></span></label>
+              <label class="choice img"><input type="radio" name="bus" value="The Pink 98 (Montana)" /><span><i style="background-image:url(images/pink.jpg)"></i><b>The Pink 98</b><small>Montana</small></span></label>
+              <label class="choice img"><input type="radio" name="bus" value="Full fleet / convoy" /><span><i style="background-image:url(images/convoy.jpg)"></i><b>Full convoy</b><small>Every 98 bus</small></span></label>
+            </div>
+          </fieldset>
+
+          <!-- step 3 -->
+          <fieldset class="step" data-step="2">
+            <legend>Trip details</legend>
+            <div class="seg">
+              <label><input type="radio" name="trip" value="One way" checked /><span>One way</span></label>
+              <label><input type="radio" name="trip" value="Return" /><span>Return</span></label>
+            </div>
+            <div class="grid-2">
+              <label class="field"><span>Date</span><input type="date" name="date" required /></label>
+              <label class="field"><span>Pickup time</span><input type="time" name="time" required /></label>
+              <label class="field"><span>Pickup</span><input name="from" placeholder="e.g. JKIA Terminal 1A" required /></label>
+              <label class="field"><span>Drop-off</span><input name="to" placeholder="e.g. Rongai" required /></label>
+            </div>
+            <div class="grid-2">
+              <div class="field"><span>Passengers</span>
+                <div class="stepper"><button type="button" data-step-btn="pax" data-d="-1" aria-label="Fewer">−</button><input type="number" name="pax" value="20" min="1" max="300" /><button type="button" data-step-btn="pax" data-d="1" aria-label="More">+</button></div>
+              </div>
+              <div class="field"><span>Buses</span>
+                <div class="stepper"><button type="button" data-step-btn="buses" data-d="-1" aria-label="Fewer">−</button><input type="number" name="buses" value="1" min="1" max="10" /><button type="button" data-step-btn="buses" data-d="1" aria-label="More">+</button></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- step 4 -->
+          <fieldset class="step" data-step="3">
+            <legend>Your details</legend>
+            <div class="grid-2">
+              <label class="field"><span>Full name</span><input name="name" placeholder="e.g. Wanjiku Kamau" required /></label>
+              <label class="field"><span>Phone</span><input name="phone" type="tel" placeholder="07XX XXX XXX" required pattern="^(\+?254|0)[17]\d{8}$" /></label>
+            </div>
+            <label class="field"><span>Anything else?</span><textarea name="notes" rows="3" placeholder="Flight number, music requests, stops along the way…"></textarea></label>
+          </fieldset>
+
+          <p class="form-error" id="formError" role="alert"></p>
+          <div class="step-nav">
+            <button type="button" class="btn btn-ghost" id="prevBtn">Back</button>
+            <button type="button" class="btn" id="nextBtn">Next</button>
+          </div>
+        </form>
       </div>
-      <form class="book-form" id="bookForm">
-        <label>Your name<input name="name" required placeholder="e.g. Wanjiku" /></label>
-        <label>What's the move?
-          <select name="type" id="typeSelect" required>
-            <option value="">Pick one</option>
-            <option>Airport transfer</option>
-            <option>Private hire</option>
-            <option>Concert / Festival</option>
-            <option>Wedding</option>
-            <option>Corporate / Brand activation</option>
-            <option>Campus / School trip</option>
-            <option>Road trip</option>
-            <option>Birthday / Party ride</option>
-            <option>Other</option>
-          </select>
-        </label>
-        <div class="row">
-          <label>Date<input type="date" name="date" required /></label>
-          <label>Passengers<input type="number" name="pax" min="1" max="300" placeholder="33" required /></label>
+
+      <aside class="summary" aria-live="polite">
+        <div class="ticket">
+          <div class="ticket-top">
+            <img src="images/crest.jpg" alt="" />
+            <div><small>Booking request</small><b>98 Logistics</b></div>
+          </div>
+          <dl>
+            <div><dt>Service</dt><dd data-sum="service">—</dd></div>
+            <div><dt>Ride</dt><dd data-sum="bus">—</dd></div>
+            <div><dt>Trip</dt><dd data-sum="trip">One way</dd></div>
+            <div><dt>Date</dt><dd data-sum="when">—</dd></div>
+            <div><dt>From</dt><dd data-sum="from">—</dd></div>
+            <div><dt>To</dt><dd data-sum="to">—</dd></div>
+            <div><dt>Group</dt><dd data-sum="group">20 people · 1 bus</dd></div>
+          </dl>
+          <div class="ticket-tear"></div>
+          <p class="ticket-foot">Quote sent on WhatsApp <svg><use href="#bus" /></svg></p>
         </div>
-        <div class="row">
-          <label>Pickup<input name="from" placeholder="e.g. JKIA / CBD" required /></label>
-          <label>Destination<input name="to" placeholder="e.g. Rongai" required /></label>
-        </div>
-        <label>Anything else?<textarea name="notes" rows="3" placeholder="Time, flight number, number of buses…"></textarea></label>
-        <button type="submit" class="btn btn-full">Send on WhatsApp →</button>
-      </form>
+      </aside>
     </div>
   </section>
 
+  <!-- FOOTER -->
   <footer class="footer">
-    <div class="footer-big">98 TO THE WORLD</div>
-    <div class="ig-links">
-      <a href="https://www.instagram.com/98_logistics_/" target="_blank" rel="noopener">@98_logistics_</a>
-      <a href="https://www.instagram.com/98_100w/" target="_blank" rel="noopener">@98_100w</a>
-      <a href="https://www.instagram.com/official_98_sacco/" target="_blank" rel="noopener">@official_98_sacco</a>
-      <a href="https://www.instagram.com/raptorfam_ke/" target="_blank" rel="noopener">@raptorfam_ke</a>
+    <div class="footer-big"><span>98 to the</span><span class="outline">world.</span></div>
+    <div class="footer-grid">
+      <div>
+        <img src="images/crest.jpg" alt="98 Logistics crest" class="footer-crest" />
+        <p>98 Logistics × 98 SACCO<br />Nairobi CBD ⇄ Rongai, Kenya</p>
+      </div>
+      <div>
+        <h4>Instagram</h4>
+        <a href="https://www.instagram.com/98_logistics_/" target="_blank" rel="noopener">@98_logistics_</a>
+        <a href="https://www.instagram.com/98_100w/" target="_blank" rel="noopener">@98_100w</a>
+        <a href="https://www.instagram.com/official_98_sacco/" target="_blank" rel="noopener">@official_98_sacco</a>
+        <a href="https://www.instagram.com/98experience/" target="_blank" rel="noopener">@98experience</a>
+        <a href="https://www.instagram.com/raptorfam_ke/" target="_blank" rel="noopener">@raptorfam_ke</a>
+      </div>
+      <div>
+        <h4>Book</h4>
+        <a href="#book" data-service="Airport transfer">Airport transfers</a>
+        <a href="#book" data-service="Private hire">Private hire</a>
+        <a href="#book" data-service="Event / Concert">Events</a>
+        <a href="#book" data-service="Wedding">Weddings</a>
+      </div>
     </div>
-    <p>No risk, no story 🤷🏾‍♂️ · Embakasi ⇄ Rongai · Nairobi, Kenya</p>
-    <p class="small">© <span id="yr"></span> 98 Logistics × 98 SACCO</p>
+    <p class="footer-small">© <span id="yr"></span> 98 Logistics. No risk, no story. Photos: @98_100w, @tuluahmad, @126_125_sporrter, @98experience, @lasty_editz, @matatuchronicles.ke and the photographers who shoot the culture.</p>
   </footer>
 
-  <a href="#book" class="float-cta">Book 🚌</a>
+  <a href="#book" class="float-cta"><svg><use href="#bus" /></svg> Book</a>
+
+  <script src="js/gsap.min.js"></script>
+  <script src="js/ScrollTrigger.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
